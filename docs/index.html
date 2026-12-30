@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcela Parlamentar</title>
+<meta name="description" content="Quanto do orçamento discricionário da União é alocado por emendas parlamentares, de 2015 a 2025.">
+<style>
+:root{color-scheme:light dark;--color-fg:#1f1f1e;--color-fg-muted:#62615c;--color-bg:#fff;--color-panel:#faf9f7;--color-border-line:#dedcd5;--cds-chart-grid:#e6e4de;--cds-text-secondary:#55544f;--cds-surface-popover:#fff;--cds-border:#ccc;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.14);
+--c1:#2a78d6;--c2:#d9732f;--c3:#4f9f86;--c4:#9468bd;
+--cds-radius:8px;--cds-pad-lg:16px;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-xl:28px;--cds-font-size-title:28px;--cds-font-size-heading:18px;--cds-font-size-body:15px;--cds-font-size-caption:12.5px;--cds-font-weight-medium:600;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{--color-fg:#eceae4;--color-fg-muted:#aaa79e;--color-bg:#1b1b1a;--color-panel:#242422;--color-border-line:#3a3a37;--cds-chart-grid:#383835;--cds-text-secondary:#b9b6ad;--cds-surface-popover:#2d2d2a;--cds-border:#4a4a46;--c1:#5b9be6;--c2:#e58d50;--c3:#6bb9a0;--c4:#b08ad4}}
+body{margin:0;background:var(--color-bg)}main{max-width:1000px;margin:0 auto;padding:28px 16px 48px}main a{color:var(--c1)}
+.dash-select{font:inherit;color:inherit;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:6px;padding:5px 8px}
+</style>
+<style>
+.pp{display:grid;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg);line-height:1.5}
+.pp h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.pp h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.pp p{margin:0}
+.pp .lead{font-size:var(--cds-font-size-heading);max-width:46em}
+.pp .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);max-width:52em}
+.pp .bar{display:flex;gap:var(--cds-gap-sm);align-items:center;margin-bottom:var(--cds-gap-md)}
+.pp .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.pp .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-sm);min-width:0;align-content:start}
+.pp .big{font-family:var(--font-anthropic-serif);font-size:calc(var(--cds-font-size-title)*1.25);line-height:1.15;font-variant-numeric:tabular-nums}
+.pp .small{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pp .legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--cds-text-secondary)}
+.pp .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.pp .chart{position:relative;min-height:300px}
+.pp .chart svg{display:block;width:100%}
+.pp .chart text{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary);font-variant-numeric:tabular-nums}
+.pp .chart text.tot{fill:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.pp .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap;top:0;left:0}
+.pp .wrap{overflow-x:auto}
+.pp table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.pp th,.pp td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.pp th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption)}
+.pp th:first-child,.pp td:first-child,.pp .rules td,.pp .rules th{text-align:left}
+.pp .rules td{white-space:normal;vertical-align:top}
+.pp .rules td:first-child{white-space:nowrap}
+.pp .notes{display:grid;gap:var(--cds-gap-sm);max-width:52em}
+</style>
+</head>
+<body><main>
+<div class="pp" lang="pt-BR">
+<header>
+<h1 id="titulo">Parcela Parlamentar</h1>
+<p class="lead" id="resumo">Em <span data-draw="ano-fim">—</span>, de cada R$ 100 empenhados em despesa discricionária, pelo menos R$ <b data-draw="v-fim">—</b> foram alocados por emendas parlamentares. Em <span data-draw="ano-ini">—</span>, eram R$ <b data-draw="v-ini">—</b>.</p>
+<p class="sub">A Parcela Parlamentar é a razão entre as emendas empenhadas (RP 6 a RP 9) e o discricionário total da União, por exercício. Produto técnico da dissertação sobre o ICG+, Mestrado Profissional em Poder Legislativo (Cefor/Câmara dos Deputados).</p>
+</header>
+
+<section id="ano">
+<div class="bar"><h2>Exercício</h2><select class="dash-select" data-draw="sel" aria-label="Exercício" data-source="parcela"></select></div>
+<div class="cards">
+<div class="card" id="c-todas" data-embeddable><span>Todas as emendas</span><span class="big" data-draw="k" data-f="todas_pct">—</span><span class="small"><span data-draw="d" data-f="todas_var">—</span></span></div>
+<div class="card" id="c-imp" data-embeddable><span>Só impositivas (RP 6 + RP 7)</span><span class="big" data-draw="k" data-f="impositivas_pct">—</span><span class="small"><span data-draw="d" data-f="impositivas_var">—</span></span></div>
+<div class="card" id="c-neg" data-embeddable><span>Negociadas (RP 8 + RP 9)</span><span class="big" data-draw="k" data-f="negociadas_pct">—</span><span class="small"><span data-draw="d" data-f="negociadas_var">—</span></span></div>
+<div class="card" id="c-tot" data-embeddable><span>Discricionário total</span><span class="big" data-draw="k" data-f="total_bi">—</span><span class="small">R$ <span data-draw="k" data-f="emendas_bi">—</span> em emendas</span></div>
+</div>
+</section>
+
+<section class="card" id="g-parcela" data-embeddable>
+<h2>Parcela do discricionário alocada por emendas</h2>
+<p class="small">% do discricionário empenhado, por exercício. O número sobre a barra é a soma.</p>
+<div class="legend" data-draw="leg1"></div>
+<div class="chart" data-draw="g1" data-source="parcela"></div>
+</section>
+
+<section class="card" id="g-valores" data-embeddable>
+<h2>Emendas empenhadas, por tipo</h2>
+<p class="small">R$ bilhões, a preços de setembro de 2026 (IPCA), por exercício.</p>
+<div class="legend" data-draw="leg2"></div>
+<div class="chart" data-draw="g2" data-source="parcela"></div>
+</section>
+
+<section class="card" id="regras">
+<h2>Regras que mudaram a parcela</h2>
+<div class="wrap"><table class="rules"><thead><tr><th>Exercício</th><th>O que mudou</th></tr></thead><tbody>
+<tr><td>2015–2016</td><td>A EC 86/2015 torna impositivas as emendas individuais (RP 6). 2016 é o primeiro ano completo da regra.</td></tr>
+<tr><td>2017</td><td>As emendas de bancada ganham identificador próprio na execução (RP 7).</td></tr>
+<tr><td>2020</td><td>A EC 100/2019 torna impositivas as emendas de bancada, e entram os marcadores do RP 8 (comissão) e do RP 9 (relator).</td></tr>
+<tr><td>2023</td><td>A EC 126/2022 eleva o limite das emendas individuais. O RP 9 deixa de existir, depois da ADPF 854.</td></tr>
+<tr><td>2025</td><td>Primeiro exercício completo sob a LC 210/2024, que fixa regras e tetos para as emendas.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card" id="t-mandato" data-embeddable>
+<h2>Por mandato</h2>
+<div class="wrap"><table data-source="parcela_mandato" data-row-key="mandato"><thead><tr><th data-field="mandato">Mandato</th><th data-field="todas_pct">Todas (%)</th><th data-field="impositivas_pct">Impositivas (%)</th><th data-field="negociadas_pct">Negociadas (%)</th><th data-field="emendas_bi">Emendas (R$ bi)</th><th data-field="total_bi">Discricionário (R$ bi)</th></tr></thead><tbody data-draw="tm"></tbody></table></div>
+</section>
+
+<section class="card" id="t-ano" data-embeddable>
+<h2>Por exercício</h2>
+<div class="wrap"><table data-source="parcela" data-row-key="exercicio"><thead><tr><th data-field="exercicio">Exercício</th><th data-field="todas_pct">Todas (%)</th><th data-field="impositivas_pct">Impositivas (%)</th><th data-field="negociadas_pct">Negociadas (%)</th><th data-field="rp6_bi">RP 6 (R$ bi)</th><th data-field="rp7_bi">RP 7 (R$ bi)</th><th data-field="rp8_bi">RP 8 (R$ bi)</th><th data-field="rp9_bi">RP 9 (R$ bi)</th><th data-field="executivo_bi">RP 2 + RP 3 (R$ bi)</th><th data-field="total_bi">Total (R$ bi)</th></tr></thead><tbody data-draw="ta"></tbody></table></div>
+</section>
+
+<section class="notes" id="leitura">
+<h2>Como ler</h2>
+<p><b>É um limite inferior.</b> As emendas de bancada anteriores a 2017 e as não impositivas de 2021 a 2024 estão no RP 2, sem marcador que permita rastreá-las com segurança. A parcela real pode ser maior.</p>
+<p><b>Mede espaço, não esforço.</b> A parcela mostra quanto do discricionário é ocupado por emendas. Ela não mede o esforço de coordenação do Executivo, que é o objeto do Composto do ICG+.</p>
+<p><b>Cálculo.</b> 100 × (RP 6 + RP 7 + RP 8 + RP 9) ÷ (RP 2 + RP 3 + RP 6 + RP 7 + RP 8 + RP 9), em valores empenhados. O RP 2 exclui o auxílio emergencial (2020 e 2021) e a cessão onerosa (2019).</p>
+<p><b>Fonte.</b> Elaboração própria, com dados do SIGA Brasil e do SIOP. Valores empenhados, em reais de setembro de 2026 (IPCA). Os dados, os scripts e o passo a passo da atualização estão no <a href="https://github.com/lemoseduardo33/painel-orcamento-coalizao-2015-2025">repositório</a>.</p>
+<p><b>Baixar.</b> <a href="dados/exercicios.csv" download>Dados por exercício (CSV)</a> · <a href="dados/mandatos.csv" download>Dados por mandato (CSV)</a></p>
+<p><b>Autoria.</b> Eduardo Lemos, Mestrado Profissional em Poder Legislativo (Cefor/Câmara dos Deputados). Dados em CC BY 4.0.</p>
+</section>
+</div>
+</main>
+<script src="d3.min.js"></script>
+<script>
+// Lê dados/*.csv e redesenha a página. Para atualizar o painel, edite só os CSVs.
+const base={},calc={},des={};let estado='loading';
+window.dash={colors:['var(--c1)','var(--c2)','var(--c3)','var(--c4)'],
+ calc:(id,o)=>{calc[id]=o;},
+ data:(id)=>estado!=='ok'?{status:estado,data:null}:{status:'ok',data:calc[id]?calc[id].fn(...calc[id].inputs.map((k)=>base[k])):base[id]},
+ draw:(n,f)=>{if(f)des[n]=f;document.querySelectorAll('[data-draw="'+n+'"]').forEach((el)=>des[n](el));}};
+const tudo=()=>Object.keys(des).forEach((n)=>dash.draw(n));
+Promise.all(['exercicios','mandatos'].map((n)=>d3.csv('dados/'+n+'.csv').then((r)=>{base[n]=r;}))).then(()=>{estado='ok';},()=>{estado='error';}).then(tudo);
+let larg=innerWidth;addEventListener('resize',()=>{if(innerWidth!==larg){larg=innerWidth;tudo();}});
+</script>
+<script>
+dash.calc('parcela',{inputs:['exercicios'],title:'Parcela Parlamentar por exercício',description:'Emendas empenhadas sobre o discricionário total, em %, e variação em pontos percentuais sobre o exercício anterior.',
+fn:(exercicios)=>{const n=(v)=>Number(v)||0;let a=null;
+return exercicios.map((r)=>r).sort((x,y)=>n(x.exercicio)-n(y.exercicio)).map((r)=>{
+const rp6=n(r.rp6_bi),rp7=n(r.rp7_bi),rp8=n(r.rp8_bi),rp9=n(r.rp9_bi),ex=n(r.executivo_rp2_rp3_bi);
+const em=rp6+rp7+rp8+rp9,t=ex+em;
+const o={exercicio:String(r.exercicio),todas_pct:100*em/t,impositivas_pct:100*(rp6+rp7)/t,negociadas_pct:100*(rp8+rp9)/t,rp6_bi:rp6,rp7_bi:rp7,rp8_bi:rp8,rp9_bi:rp9,executivo_bi:ex,emendas_bi:em,total_bi:t};
+o.todas_var=a?o.todas_pct-a.todas_pct:null;o.impositivas_var=a?o.impositivas_pct-a.impositivas_pct:null;o.negociadas_var=a?o.negociadas_pct-a.negociadas_pct:null;
+a=o;return o;});}});
+dash.calc('parcela_mandato',{inputs:['mandatos'],title:'Parcela Parlamentar por mandato',description:'Soma das emendas do mandato sobre a soma do discricionário total do mandato, em %.',
+fn:(mandatos)=>{const n=(v)=>Number(v)||0;return mandatos.map((r)=>{const i=n(r.rp6_bi)+n(r.rp7_bi),g=n(r.rp8_bi)+n(r.rp9_bi),t=n(r.executivo_rp2_rp3_bi)+i+g;
+return {mandato:r.mandato,todas_pct:100*(i+g)/t,impositivas_pct:100*i/t,negociadas_pct:100*g/t,emendas_bi:i+g,total_bi:t};});}});
+const f1=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const rows=()=>{const g=dash.data('parcela');return g.status==='ok'&&g.data?g.data:null;};
+let ano=null;
+const cur=()=>{const r=rows();if(!r||!r.length)return null;return r.find((x)=>x.exercicio===ano)||r[r.length-1];};
+const mark=(el,r,f)=>{el.dataset.source='parcela';el.dataset.field=f;el.dataset.where='exercicio='+r.exercicio;};
+const end=(name,pick,f)=>dash.draw(name,(el)=>{const r=rows();if(!r||!r.length){el.textContent='—';return;}const x=pick(r);mark(el,x,f);el.textContent=f==='exercicio'?x.exercicio:f1.format(x[f]);});
+const last=(r)=>r[r.length-1],first=(r)=>r[0];
+end('ano-fim',last,'exercicio');end('v-fim',last,'todas_pct');end('ano-ini',first,'exercicio');end('v-ini',first,'todas_pct');
+dash.draw('sel',(el)=>{const r=rows();el.replaceChildren(...(r||[]).slice().reverse().map((x)=>new Option(x.exercicio)));const c=cur();if(c)el.value=c.exercicio;
+el.onchange=()=>{ano=el.value;dash.draw('k');dash.draw('d');};});
+dash.draw('k',(el)=>{const c=cur();if(!c){el.textContent='—';return;}const f=el.dataset.f;mark(el,c,f);
+el.textContent=f.endsWith('_pct')?f1.format(c[f])+'%':(f==='total_bi'?'R$ ':'')+f1.format(c[f])+' bi';});
+dash.draw('d',(el)=>{const c=cur();if(!c){el.textContent='—';return;}const v=c[el.dataset.f];
+if(v==null){['source','field','where'].forEach((k)=>delete el.dataset[k]);el.textContent='primeiro exercício da série';return;}
+mark(el,c,el.dataset.f);el.textContent=(v>0?'+':v<0?'−':'')+f1.format(Math.abs(v))+' p.p. sobre o ano anterior';});
+const S1=[['impositivas_pct','Impositivas (RP 6 + RP 7)',0],['negociadas_pct','Negociadas (RP 8 + RP 9)',1]];
+const S2=[['rp6_bi','RP 6 individuais',0],['rp7_bi','RP 7 bancada',2],['rp8_bi','RP 8 comissão',3],['rp9_bi','RP 9 relator',1]];
+const legend=(name,S)=>dash.draw(name,(el)=>{el.replaceChildren(...S.map(([,l,c])=>{const s=document.createElement('span'),i=document.createElement('i');i.style.background=dash.colors[c];s.append(i,l);return s;}));});
+legend('leg1',S1);legend('leg2',S2);
+const stack=(name,S,tot,unit,label)=>dash.draw(name,(el)=>{
+const g=dash.data('parcela');el.replaceChildren();
+if(g.status!=='ok'){el.textContent=g.status==='error'?'Não foi possível carregar os dados deste gráfico.':'—';return;}
+const r=g.data,W=Math.max(260,el.clientWidth),H=300,m={t:22,r:4,b:26,l:30};
+const x=d3.scaleBand(r.map((d)=>d.exercicio),[m.l,W-m.r]).padding(.25),y=d3.scaleLinear([0,d3.max(r,(d)=>d[tot])||1],[H-m.b,m.t]).nice(5);
+const s=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label',label+': '+r.map((d)=>d.exercicio+', '+f1.format(d[tot])+unit).join('; '));
+y.ticks(5).forEach((t)=>{s.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(t)).attr('y2',y(t)).style('stroke','var(--cds-chart-grid)');s.append('text').attr('x',m.l-6).attr('y',y(t)).attr('dy','.32em').attr('text-anchor','end').text(t);});
+const tip=document.createElement('div');tip.className='tip';tip.hidden=true;
+const narrow=x.step()<34;
+r.forEach((d,i)=>{let b=0;S.forEach(([k,,c])=>{const v=d[k];if(!v)return;s.append('rect').attr('x',x(d.exercicio)).attr('width',x.bandwidth()).attr('y',y(b+v)).attr('height',Math.max(0,y(b)-y(b+v)-(b?1:0))).style('fill',dash.colors[c]);b+=v;});
+const cx=x(d.exercicio)+x.bandwidth()/2;
+s.append('text').attr('class','tot').attr('x',cx).attr('y',y(b)-6).attr('text-anchor','middle').text(narrow?Math.round(b):f1.format(b));
+s.append('text').attr('x',cx).attr('y',H-8).attr('text-anchor','middle').text(narrow?"'"+d.exercicio.slice(2):d.exercicio);
+const show=()=>{tip.replaceChildren();const h=document.createElement('b');h.textContent=d.exercicio;tip.append(h);
+[...S.map(([k,l])=>[l,d[k]]),['Total',d[tot]]].forEach(([l,v])=>{const p=document.createElement('div');p.textContent=l+': '+f1.format(v)+unit;tip.append(p);});
+tip.hidden=false;const w=tip.offsetWidth;let L=cx+x.bandwidth()/2+6;if(L+w>W)L=cx-x.bandwidth()/2-6-w;tip.style.left=Math.max(0,L)+'px';};
+s.append('rect').attr('x',cx-x.step()/2).attr('width',x.step()).attr('y',0).attr('height',H).style('fill','transparent').on('pointerenter pointerdown',show).on('pointerleave',()=>{tip.hidden=true;});});
+el.append(tip);});
+stack('g1',S1,'todas_pct','%','Parcela Parlamentar por exercício');
+stack('g2',S2,'emendas_bi',' bi','Emendas empenhadas por exercício, em bilhões de reais');
+const tab=(name,src,cols)=>dash.draw(name,(el)=>{const g=dash.data(src);el.replaceChildren();if(g.status!=='ok'){if(g.status==='error'){const c=el.insertRow().insertCell();c.colSpan=cols.length;c.textContent='Não foi possível carregar esta tabela.';}return;}
+g.data.forEach((d)=>{const t=el.insertRow();cols.forEach((k,i)=>{t.insertCell().textContent=i?f1.format(d[k]):d[k];});});});
+tab('tm','parcela_mandato',['mandato','todas_pct','impositivas_pct','negociadas_pct','emendas_bi','total_bi']);
+tab('ta','parcela',['exercicio','todas_pct','impositivas_pct','negociadas_pct','rp6_bi','rp7_bi','rp8_bi','rp9_bi','executivo_bi','total_bi']);
+</script>
+
+</body>
+</html>
